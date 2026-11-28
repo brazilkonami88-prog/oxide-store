@@ -191,6 +191,42 @@
     .gate-google { width: 100%; background: #fff; border: 1.5px solid var(--bg-secondary); border-radius: 999px; padding: 11px; font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 10px; }
     .gate-guest { display: block; width: 100%; text-align: center; margin-top: 14px; color: var(--ink-secondary); font-weight: 600; font-size: 0.88rem; text-decoration: underline; }
     .gate-err { color: var(--danger); background: var(--danger-bg); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 0.82rem; margin-top: 12px; text-align: center; display: none; }
+
+    /* ===== Mobile fit (منع الاهتزاز يمين وشمال) ===== */
+    html { overflow-x: hidden; max-width: 100%; }
+    body { max-width: 100%; position: relative; }
+    .navbar { gap: 8px; }
+    .brand { min-width: 0; }
+    .nav-actions { flex-shrink: 0; }
+    @media (max-width: 520px) {
+      .navbar { padding: 10px 3%; }
+      .brand { gap: 6px; }
+      .brand-en { font-size: 1.35rem; letter-spacing: 2px; }
+      .brand-ar { font-size: 0.72rem; }
+      .nav-actions { gap: 6px; }
+      .nav-btn { padding: 0; width: 36px; height: 36px; justify-content: center; }
+      .nav-btn span { display: none; }
+      .icon-btn { width: 36px; height: 36px; }
+      .promo-bar { font-size: 0.74rem; padding: 8px 12px; }
+      .hero { padding: 28px 4% 24px; }
+      .hero-card { padding: 26px 18px; }
+      .search-box { min-width: 0; width: 100%; }
+      .controls-bar { flex-wrap: wrap; }
+    }
+
+    /* السلة: بدل ما تتحرك برا الشاشة (وده بيخلي كروم الموبايل يسحب الصفحة يمين) نستخدم clip-path */
+    html { overscroll-behavior-x: none; }
+    .drawer { transform: none; clip-path: inset(0 0 0 100%); visibility: hidden; transition: clip-path 0.32s cubic-bezier(0.22,1,0.36,1), visibility 0s linear 0.32s; }
+    .drawer.open { transform: none; clip-path: inset(0); visibility: visible; transition: clip-path 0.32s cubic-bezier(0.22,1,0.36,1), visibility 0s; }
+
+    /* طرق الدفع */
+    .pay-methods { display: grid; gap: 8px; }
+    .pay-opt { display: flex !important; align-items: center; gap: 10px; background: var(--bg-secondary); border-radius: var(--radius-sm); padding: 11px 14px; cursor: pointer; font-weight: 700 !important; font-size: 0.9rem !important; margin: 0 !important; }
+    .pay-opt input { width: 18px; height: 18px; accent-color: var(--ink-primary); flex-shrink: 0; }
+    .pay-opt:has(input:checked) { box-shadow: 0 0 0 2px var(--ink-primary); background: #fff; }
+    .pay-box { background: var(--warning-bg); color: var(--ink-primary); border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 10px; font-size: 0.86rem; line-height: 1.8; }
+    .pay-box .input-field { margin-top: 8px; background: #fff; }
+    .pay-box b { direction: ltr; unicode-bidi: plaintext; }
   </style>
 </head>
 <body>
@@ -233,7 +269,7 @@
 
       <div class="gate-info">
         <div><b>🚚</b>شحن لجميع محافظات مصر</div>
-        <div><b>💵</b>الدفع عند الاستلام مع المعاينة</div>
+        <div><b>💳</b>الدفع عند الاستلام أو أونلاين</div>
         <div><b>📦</b>تتبّع طلبك بكود الطلب</div>
         <div><b>💬</b>دعم مباشر عبر الشات</div>
       </div>
@@ -264,7 +300,7 @@
   <script>try{if(sessionStorage.getItem("oxide_guest"))document.getElementById("welcomeGate").classList.add("hidden");}catch(e){}</script>
 
   <div id="storefrontView">
-    <div class="promo-bar" id="promoBannerText">شحن سريع لجميع محافظات مصر • الدفع عند الاستلام مع إمكانية المعاينة</div>
+    <div class="promo-bar" id="promoBannerText">شحن سريع لجميع محافظات مصر • الدفع عند الاستلام أو بالمحفظة والكارت</div>
 
     <header class="navbar">
       <a href="#" class="brand" onclick="resetCatalogFilter(); return false;">
@@ -294,14 +330,14 @@
         <div>
           <span class="hero-tag">تشكيلة 2026 المختارة بعناية</span>
           <h1>تصميم عصري يجمع بين البساطة والفخامة</h1>
-          <p>اكتشف منتجات مختارة بدقة لأسلوب حياة أرقى. اطلب الآن والدفع عند الاستلام في جميع المحافظات.</p>
+          <p>اكتشف منتجات مختارة بدقة لأسلوب حياة أرقى. اطلب الآن وادفع عند الاستلام أو أونلاين في جميع المحافظات.</p>
           <div class="hero-btns">
             <a href="#catalog" class="btn-primary">تصفح المنتجات</a>
             <button class="btn-secondary" onclick="openTrackModal()">تتبع حالة الطلب</button>
           </div>
         </div>
         <div class="hero-visual">
-          <div class="hero-stat-box"><strong>دفع آمن عند الاستلام</strong><span>استلم طلبك وعاينه قبل الدفع في أي مكان بمصر</span></div>
+          <div class="hero-stat-box"><strong>طرق دفع مرنة</strong><span>ادفع عند الاستلام أو بالمحفظة الإلكترونية أو الكارت</span></div>
           <div class="hero-stat-box"><strong>دعم مباشر وسريع</strong><span>تواصل معنا لحظياً عبر المحادثة الفورية لأي استفسار</span></div>
         </div>
       </div>
@@ -443,12 +479,25 @@
 
       <div class="admin-panel" id="panel-discounts">
         <div class="admin-card">
-          <h3 style="margin-bottom:14px;">إعدادات البانر العلوي وتكلفة الشحن</h3>
+          <h3 style="margin-bottom:14px;">إعدادات البانر والشحن وطرق الدفع</h3>
           <form onsubmit="saveStoreSettings(event)">
             <div class="grid-2">
               <div class="form-group"><label>نص الشريط الترويجي العلوي</label><input type="text" id="settingBanner" class="input-field" required /></div>
               <div class="form-group"><label>تكلفة الشحن الافتراضية (ج.م)</label><input type="number" id="settingShipping" class="input-field" min="0" required /></div>
             </div>
+            <div class="grid-2">
+              <div class="form-group"><label>رقم المحفظة لاستلام التحويلات (اتركه فاضي لإخفاء الخيار)</label><input type="tel" id="settingWalletNumber" class="input-field" placeholder="01012345678" /></div>
+              <div class="form-group"><label>اسم المحفظة (مثال: فودافون كاش / إنستاباي)</label><input type="text" id="settingWalletLabel" class="input-field" placeholder="فودافون كاش" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group"><label>اسم البنك</label><input type="text" id="settingBankName" class="input-field" placeholder="مثال: البنك الأهلي" /></div>
+              <div class="form-group"><label>اسم صاحب الحساب</label><input type="text" id="settingBankHolder" class="input-field" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group"><label>رقم الحساب أو IBAN</label><input type="text" id="settingBankAccount" class="input-field" style="direction:ltr;" /></div>
+              <div class="form-group"><label>رقم الموبايل / عنوان إنستاباي</label><input type="text" id="settingBankPhone" class="input-field" style="direction:ltr;" placeholder="01012345678 أو name@instapay" /></div>
+            </div>
+            <div class="form-group"><label>رابط الدفع بالكارت (من Paymob أو Kashier أو Fawry، اتركه فاضي لإخفاء الخيار)</label><input type="url" id="settingCardUrl" class="input-field" placeholder="https://..." style="direction:ltr;" /></div>
             <button type="submit" class="btn-primary">حفظ الإعدادات</button>
           </form>
         </div>
@@ -502,7 +551,7 @@
       <div class="summary-row"><span>الخصم</span><span id="cartDiscount" style="color:var(--success);">0 ج.م</span></div>
       <div class="summary-row"><span>الشحن</span><span id="cartShipping">0 ج.م</span></div>
       <div class="summary-row total"><span>الإجمالي النهائي</span><span id="cartTotal">0 ج.م</span></div>
-      <button class="btn-primary" style="width:100%;margin-top:14px;" onclick="openCheckoutModal()">إتمام الطلب (الدفع عند الاستلام)</button>
+      <button class="btn-primary" style="width:100%;margin-top:14px;" onclick="openCheckoutModal()">إتمام الطلب</button>
     </div>
   </aside>
 
@@ -531,6 +580,28 @@
         </div>
         <div class="form-group"><label>العنوان بالتفصيل (المنطقة، الشارع، رقم العقار، علامة مميزة)</label><textarea id="orderAddress" class="input-field" rows="2" required placeholder="مثال: مدينة نصر، شارع عباس العقاد، عمارة 15، الدور الرابع"></textarea></div>
         <div class="form-group"><label>ملاحظات إضافية لشركة الشحن (اختياري)</label><input type="text" id="orderNotes" class="input-field" placeholder="مثال: الاتصال قبل الوصول بساعة" /></div>
+        <div class="form-group"><label>طريقة الدفع</label>
+          <div class="pay-methods">
+            <label class="pay-opt"><input type="radio" name="payMethod" value="cash" checked onchange="onPayChange()" /><span>💵 الدفع عند الاستلام</span></label>
+            <label class="pay-opt" id="payOptWallet" style="display:none;"><input type="radio" name="payMethod" value="wallet" onchange="onPayChange()" /><span>📱 محفظة إلكترونية (تحويل)</span></label>
+            <label class="pay-opt" id="payOptBank" style="display:none;"><input type="radio" name="payMethod" value="bank" onchange="onPayChange()" /><span>🏦 تحويل بنكي / إنستاباي</span></label>
+            <label class="pay-opt" id="payOptCard" style="display:none;"><input type="radio" name="payMethod" value="card" onchange="onPayChange()" /><span>💳 كارت بنكي / ميزة</span></label>
+          </div>
+          <div class="pay-box" id="walletBox" style="display:none;">
+            حوّل إجمالي الطلب على: <b id="walletNumberShown"></b> <span id="walletLabelShown"></span><br />
+            <small>هيظهرلك المبلغ بالظبط بعد تأكيد الطلب. اكتب رقم المحفظة اللي هتحوّل منها:</small>
+            <input type="tel" id="walletSender" class="input-field" placeholder="رقم المحفظة اللي حوّلت منها" pattern="01[0125][0-9]{8}" />
+            <input type="text" id="walletRef" class="input-field" placeholder="رقم العملية (اختياري)" />
+          </div>
+          <div class="pay-box" id="bankBox" style="display:none;">
+            حوّل إجمالي الطلب على:<br />
+            <span id="bankDetailsShown"></span>
+            <small>هيظهرلك المبلغ بالظبط بعد تأكيد الطلب.</small>
+            <input type="text" id="bankSender" class="input-field" placeholder="اسم صاحب الحساب المحوِّل" />
+            <input type="text" id="bankRef" class="input-field" placeholder="رقم العملية (اختياري)" />
+          </div>
+          <div class="pay-box" id="cardBox" style="display:none;">بعد تأكيد الطلب هيظهرلك زر الدفع بالكارت في صفحة آمنة. بياناتك البنكية مش بتتكتب في الموقع ده.</div>
+        </div>
         <button type="submit" class="btn-primary" style="width:100%;">تأكيد الطلب الآن</button>
       </form>
     </div>
@@ -555,11 +626,11 @@
 
   <!-- Admin Login (Email/Password) -->
   <div class="modal" id="adminLoginModal" style="max-width:420px;">
-    <div class="modal-header"><h3>دخول لوحة الإدارة</h3><button onclick="closeAllPopups()" style="font-size:1.4rem;">&times;</button></div>
+    <div class="modal-header"><h3>🔒 دخول الأدمن</h3><button onclick="closeAllPopups()" style="font-size:1.4rem;">&times;</button></div>
     <div class="modal-body">
       <form onsubmit="verifyAdminLogin(event)">
-        <div class="form-group"><label>البريد الإلكتروني</label><input type="email" id="adminEmailInput" class="input-field" required placeholder="admin@oxide.com" /></div>
-        <div class="form-group"><label>كلمة المرور</label><input type="password" id="adminPasswordInput" class="input-field" required placeholder="••••••••" /></div>
+        <input type="hidden" id="adminEmailInput" />
+        <div class="form-group"><label>كلمة السر</label><input type="password" id="adminPasswordInput" class="input-field" required placeholder="اكتب كلمة السر" autocomplete="current-password" inputmode="text" /></div>
         <button type="submit" class="btn-primary" style="width:100%;">دخول</button>
         <p id="adminLoginErr" style="color:var(--danger);font-size:0.82rem;margin-top:10px;text-align:center;display:none;"></p>
       </form>
@@ -647,7 +718,7 @@
     let categories = ["الكل"];
     let orders = [];
     let coupons = [];
-    let storeSettings = { banner: "شحن سريع لجميع محافظات مصر • الدفع عند الاستلام مع إمكانية المعاينة", shipping: 60 };
+    let storeSettings = { banner: "شحن سريع لجميع محافظات مصر • الدفع عند الاستلام أو بالمحفظة والكارت", shipping: 60 };
     let cart = JSON.parse(localStorage.getItem("oxide_cart") || "[]");
     let chatsMap = {};
     let customerChatInfo = JSON.parse(localStorage.getItem("oxide_chat_user") || "null");
@@ -698,7 +769,7 @@
         window.refreshAdminViews?.();
         return;
       }
-      document.getElementById("adminEmailInput").value = "";
+      document.getElementById("adminEmailInput").value = ADMIN_EMAIL;
       document.getElementById("adminPasswordInput").value = "";
       document.getElementById("adminLoginErr").style.display = "none";
       openModal("adminLoginModal");
@@ -706,7 +777,7 @@
 
     window.verifyAdminLogin = async function(e) {
       e.preventDefault();
-      const email = document.getElementById("adminEmailInput").value.trim();
+      const email = ADMIN_EMAIL;
       const pwd = document.getElementById("adminPasswordInput").value;
       const errEl = document.getElementById("adminLoginErr");
       errEl.style.display = "none";
@@ -725,7 +796,7 @@
         showToast("مرحباً بك في لوحة تحكم OXIDE");
       } catch (err) {
         console.error(err);
-        errEl.textContent = "البريد أو كلمة المرور غير صحيحة.";
+        errEl.textContent = "كلمة السر غير صحيحة.";
         errEl.style.display = "block";
       }
     };
@@ -764,11 +835,20 @@
         if (snap.exists()) {
           storeSettings = snap.data();
           const bannerEl = document.getElementById("promoBannerText");
+          storeSettings.banner = cleanBanner(storeSettings.banner);
           if (bannerEl) bannerEl.textContent = storeSettings.banner || "";
           if (isAdmin) {
             document.getElementById("settingBanner").value = storeSettings.banner || "";
             document.getElementById("settingShipping").value = storeSettings.shipping || 0;
+            document.getElementById("settingWalletNumber").value = storeSettings.walletNumber || "";
+            document.getElementById("settingWalletLabel").value = storeSettings.walletLabel || "";
+            document.getElementById("settingCardUrl").value = storeSettings.cardPaymentUrl || "";
+            document.getElementById("settingBankName").value = storeSettings.bankName || "";
+            document.getElementById("settingBankHolder").value = storeSettings.bankHolder || "";
+            document.getElementById("settingBankAccount").value = storeSettings.bankAccount || "";
+            document.getElementById("settingBankPhone").value = storeSettings.bankPhone || "";
           }
+          applyPaymentOptions();
           updateCartUI();
         }
       });
@@ -1070,6 +1150,18 @@
 
       const orderCode = "OX-" + Math.floor(100000 + Math.random() * 900000);
 
+      // طريقة الدفع
+      let payMethod = document.querySelector('input[name="payMethod"]:checked')?.value || "cash";
+      const walletOn = !!String(storeSettings.walletNumber || "").trim();
+      const cardOn = /^https:\/\//i.test(String(storeSettings.cardPaymentUrl || "").trim());
+      if ((payMethod === "wallet" && !walletOn) || (payMethod === "card" && !cardOn) || (payMethod === "bank" && !bankOn())) payMethod = "cash";
+      const bankSender = (document.getElementById("bankSender")?.value || "").trim();
+      const bankRef = (document.getElementById("bankRef")?.value || "").trim();
+      if (payMethod === "bank" && !bankSender) { showToast("اكتب اسم صاحب الحساب المحوِّل"); return; }
+      const walletSender = (document.getElementById("walletSender")?.value || "").trim();
+      const walletRef = (document.getElementById("walletRef")?.value || "").trim();
+      if (payMethod === "wallet" && !/^01[0125][0-9]{8}$/.test(walletSender)) { showToast("اكتب رقم المحفظة اللي هتحوّل منها"); return; }
+
       const newOrder = {
         orderCode,
         customerName: document.getElementById("orderName").value.trim(),
@@ -1082,6 +1174,12 @@
         subtotal: verifiedSubtotal,
         discount, shipping, total,
         coupon: appliedCoupon ? appliedCoupon.code : "",
+        paymentMethod: payMethod,
+        paymentStatus: payMethod === "cash" ? "cod" : "awaiting",
+        walletSender: payMethod === "wallet" ? walletSender : "",
+        walletRef: payMethod === "wallet" ? walletRef : "",
+        bankSender: payMethod === "bank" ? bankSender : "",
+        bankRef: payMethod === "bank" ? bankRef : "",
         status: "pending",
         createdAt: serverTimestamp(),
         uid: currentUser?.uid || null
@@ -1090,30 +1188,108 @@
       try {
         await ensureAuth();
         await addDoc(collection(db, "orders"), newOrder);
+        // نسخة عامة مختصرة للتتبع (من غير الهاتف أو العنوان)
+        try { await setDoc(doc(db, "tracking", orderCode), trackingData(newOrder, "pending")); }
+        catch (te) { console.warn("tracking write:", te); }
         cart = []; appliedCoupon = null; saveCart();
         e.target.reset();
         window.closeAllPopups();
         showToast("تم تسجيل طلبك بنجاح! رقم الطلب: " + orderCode);
         document.getElementById("trackQueryInput").value = orderCode;
         window.openTrackModal();
-        window.trackCustomerOrder();
+        const tp = window.trackCustomerOrder();
+        const showPay = () => {
+          const area = document.getElementById("trackResultsArea");
+          let box = "";
+          if (payMethod === "wallet") {
+            box = '<div class="pay-box"><b>المطلوب تحويله: ' + htmlEsc(total) + ' ج.م</b><br>على رقم: <b>' + htmlEsc(storeSettings.walletNumber) + '</b> ' + htmlEsc(storeSettings.walletLabel || "") + '<br>وبيتأكد الطلب بعد ما نستلم التحويل. احتفظ برقم الطلب: <b>' + htmlEsc(orderCode) + '</b></div>';
+          } else if (payMethod === "bank") {
+            box = '<div class="pay-box"><b>المطلوب تحويله: ' + htmlEsc(total) + ' ج.م</b><br>' + bankDetailsHtml() + 'وبيتأكد الطلب بعد ما نستلم التحويل. احتفظ برقم الطلب: <b>' + htmlEsc(orderCode) + '</b></div>';
+          } else if (payMethod === "card") {
+            box = '<div class="pay-box" style="text-align:center;"><b>المطلوب دفعه: ' + htmlEsc(total) + ' ج.م</b><br>اذكر رقم الطلب <b>' + htmlEsc(orderCode) + '</b> عند الدفع<br><a class="btn-primary" style="margin-top:10px;" target="_blank" rel="noopener" href="' + htmlEsc(storeSettings.cardPaymentUrl) + '">ادفع الآن بالكارت</a></div>';
+          }
+          if (box && area) area.insertAdjacentHTML("beforeend", box);
+        };
+        if (tp && tp.then) tp.then(showPay); else showPay();
       } catch (err) {
         console.error(err);
         showToast("حدث خطأ أثناء تسجيل الطلب");
       }
     };
 
+    // ========== طرق الدفع ==========
+    function cleanBanner(t) {
+      return String(t || "").replace(/\s*(مع|و)?\s*(إمكانية\s*)?(ال)?معاينة[^•|]*/g, "").replace(/[•|\s]+$/g, "").trim();
+    }
+    function payLabel(m) {
+      return m === "wallet" ? "محفظة إلكترونية" : m === "bank" ? "تحويل بنكي" : m === "card" ? "كارت" : "عند الاستلام";
+    }
+    function bankOn() { return !!(String(storeSettings.bankAccount || "").trim() || String(storeSettings.bankPhone || "").trim()); }
+    function bankDetailsHtml() {
+      const rows = [];
+      if (storeSettings.bankName) rows.push("البنك: <b>" + htmlEsc(storeSettings.bankName) + "</b>");
+      if (storeSettings.bankHolder) rows.push("اسم الحساب: <b>" + htmlEsc(storeSettings.bankHolder) + "</b>");
+      if (storeSettings.bankAccount) rows.push("رقم الحساب / IBAN: <b>" + htmlEsc(storeSettings.bankAccount) + "</b>");
+      if (storeSettings.bankPhone) rows.push("إنستاباي / موبايل: <b>" + htmlEsc(storeSettings.bankPhone) + "</b>");
+      return rows.join("<br>") + "<br>";
+    }
+    function applyPaymentOptions() {
+      const w = String(storeSettings.walletNumber || "").trim();
+      const c = String(storeSettings.cardPaymentUrl || "").trim();
+      const cardOk = /^https:\/\//i.test(c);
+      const ow = document.getElementById("payOptWallet"), oc = document.getElementById("payOptCard");
+      if (ow) ow.style.display = w ? "flex" : "none";
+      if (oc) oc.style.display = cardOk ? "flex" : "none";
+      const ob = document.getElementById("payOptBank");
+      if (ob) ob.style.display = bankOn() ? "flex" : "none";
+      const bd = document.getElementById("bankDetailsShown");
+      if (bd) bd.innerHTML = bankDetailsHtml();
+      const n = document.getElementById("walletNumberShown"), l = document.getElementById("walletLabelShown");
+      if (n) n.textContent = w;
+      if (l) l.textContent = storeSettings.walletLabel ? "(" + storeSettings.walletLabel + ")" : "";
+      const sel = document.querySelector('input[name="payMethod"]:checked');
+      if (sel && ((sel.value === "wallet" && !w) || (sel.value === "card" && !cardOk) || (sel.value === "bank" && !bankOn()))) {
+        document.querySelector('input[name="payMethod"][value="cash"]').checked = true;
+      }
+      window.onPayChange();
+    }
+    window.onPayChange = function() {
+      const v = document.querySelector('input[name="payMethod"]:checked')?.value || "cash";
+      const wb = document.getElementById("walletBox"), cb = document.getElementById("cardBox");
+      if (wb) wb.style.display = v === "wallet" ? "block" : "none";
+      if (cb) cb.style.display = v === "card" ? "block" : "none";
+      const bb = document.getElementById("bankBox");
+      if (bb) bb.style.display = v === "bank" ? "block" : "none";
+      const bs = document.getElementById("bankSender");
+      if (bs) bs.required = v === "bank";
+      const ws = document.getElementById("walletSender");
+      if (ws) ws.required = v === "wallet";
+    };
+
+    // بيانات التتبع العامة (بدون أي بيانات شخصية حساسة)
+    function trackingData(o, status) {
+      return {
+        orderCode: o.orderCode,
+        status: status || o.status || "pending",
+        firstName: String(o.customerName || "").trim().split(/\s+/)[0] || "",
+        governorate: o.governorate || "",
+        items: (o.items || []).map(i => ({ name: i.name, qty: i.qty })),
+        total: o.total,
+        paymentMethod: o.paymentMethod || "cash"
+      };
+    }
+
     // ✅ التتبع الآمن: تطابق تام لرقم الطلب فقط
     window.trackCustomerOrder = function(e) {
       if (e) e.preventDefault();
       const q = (document.getElementById("trackQueryInput").value || "").trim().toUpperCase();
       const area = document.getElementById("trackResultsArea");
-      if (!q) return;
+      if (!q) return Promise.resolve();
 
       // نسأل Firestore مباشرة (بدون قراءة كل الطلبات - يعتمد على Rules)
-      getDocs(query(collection(db, "orders"), where("orderCode", "==", q)))
+      return getDoc(doc(db, "tracking", q))
         .then(snap => {
-          const matched = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          const matched = snap.exists() ? [{ id: snap.id, ...snap.data() }] : [];
           if (!matched.length) {
             area.innerHTML = '<p style="color:var(--danger);margin-top:16px;text-align:center;">لم يتم العثور على طلب بهذا الرقم.</p>';
             return;
@@ -1127,9 +1303,9 @@
                   <strong>${htmlEsc(o.orderCode)}</strong>
                   <span class="status-pill ${st.cls}">${st.text}</span>
                 </div>
-                <div style="font-size:0.86rem;color:var(--ink-secondary);margin-bottom:6px;">العميل: ${htmlEsc(o.customerName)} — ${htmlEsc(o.governorate)}</div>
+                <div style="font-size:0.86rem;color:var(--ink-secondary);margin-bottom:6px;">العميل: ${htmlEsc(o.firstName)} — ${htmlEsc(o.governorate)}</div>
                 <div style="font-size:0.86rem;margin-bottom:6px;">المنتجات: ${itemsText}</div>
-                <div style="font-weight:800;font-size:0.95rem;">الإجمالي المطلوب عند الاستلام: ${htmlEsc(o.total)} ج.م</div>
+                <div style="font-weight:800;font-size:0.95rem;">الإجمالي: ${htmlEsc(o.total)} ج.م${o.paymentMethod ? " • " + payLabel(o.paymentMethod) : ""}</div>
               </div>`;
           }).join("");
         })
@@ -1254,7 +1430,7 @@
         ).join("<br>");
         return `
           <tr>
-            <td><strong>${htmlEsc(o.orderCode)}</strong></td>
+            <td><strong>${htmlEsc(o.orderCode)}</strong><div style="font-size:0.74rem;color:var(--ink-secondary);">${htmlEsc(payLabel(o.paymentMethod))}${o.paymentMethod === "wallet" ? " • من " + htmlEsc(o.walletSender) + (o.walletRef ? " • عملية " + htmlEsc(o.walletRef) : "") : ""}${o.paymentMethod === "bank" ? " • من " + htmlEsc(o.bankSender) + (o.bankRef ? " • عملية " + htmlEsc(o.bankRef) : "") : ""}</div></td>
             <td>${htmlEsc(o.customerName)}<br><small>${htmlEsc(o.phone)}${o.phone2 ? " / " + htmlEsc(o.phone2) : ""}</small></td>
             <td><strong>${htmlEsc(o.governorate)}</strong><br><small>${htmlEsc(o.address)}</small></td>
             <td>${itemsStr}</td>
@@ -1277,13 +1453,26 @@
     };
 
     window.updateOrderStatus = async function(id, status) {
-      try { await updateDoc(doc(db, "orders", id), { status }); showToast("تم تحديث حالة الطلب"); }
+      try {
+        await updateDoc(doc(db, "orders", id), { status });
+        const o = orders.find(x => x.id === id);
+        if (o && o.orderCode) {
+          try { await setDoc(doc(db, "tracking", o.orderCode), trackingData(o, status), { merge: true }); }
+          catch (te) { console.warn("tracking sync:", te); }
+        }
+        showToast("تم تحديث حالة الطلب");
+      }
       catch (e) { console.error(e); showToast("فشل التحديث"); }
     };
 
     window.deleteOrder = async function(id) {
       if (!confirm("هل أنت متأكد من حذف هذا الطلب؟")) return;
-      try { await deleteDoc(doc(db, "orders", id)); showToast("تم حذف الطلب"); }
+      try {
+        const o = orders.find(x => x.id === id);
+        await deleteDoc(doc(db, "orders", id));
+        if (o && o.orderCode) { deleteDoc(doc(db, "tracking", o.orderCode)).catch(() => {}); }
+        showToast("تم حذف الطلب");
+      }
       catch (e) { console.error(e); showToast("فشل الحذف"); }
     };
 
@@ -1413,7 +1602,15 @@
       e.preventDefault();
       const banner = document.getElementById("settingBanner").value.trim();
       const shipping = Number(document.getElementById("settingShipping").value || 0);
-      try { await setDoc(doc(db, "settings", "store"), { banner, shipping }); showToast("تم حفظ الإعدادات"); }
+      const walletNumber = document.getElementById("settingWalletNumber").value.trim();
+      const walletLabel = document.getElementById("settingWalletLabel").value.trim();
+      const cardPaymentUrl = document.getElementById("settingCardUrl").value.trim();
+      const bankName = document.getElementById("settingBankName").value.trim();
+      const bankHolder = document.getElementById("settingBankHolder").value.trim();
+      const bankAccount = document.getElementById("settingBankAccount").value.trim();
+      const bankPhone = document.getElementById("settingBankPhone").value.trim();
+      if (cardPaymentUrl && !/^https:\/\//i.test(cardPaymentUrl)) { showToast("رابط الكارت لازم يبدأ بـ https://"); return; }
+      try { await setDoc(doc(db, "settings", "store"), { banner: cleanBanner(banner), shipping, walletNumber, walletLabel, cardPaymentUrl, bankName, bankHolder, bankAccount, bankPhone }); showToast("تم حفظ الإعدادات"); }
       catch (err) { console.error(err); showToast("فشل الحفظ"); }
     };
 
@@ -1520,136 +1717,4 @@
         case "auth/email-already-in-use": return "الرقم ده مسجل قبل كده، سجّل دخول بدل حساب جديد.";
         case "auth/invalid-credential":
         case "auth/user-not-found":
-        case "auth/wrong-password": return "الرقم أو كلمة المرور غير صحيحة.";
-        case "auth/weak-password": return "كلمة المرور ضعيفة (6 أحرف على الأقل).";
-        case "auth/too-many-requests": return "محاولات كتير، استنى شوية وجرّب تاني.";
-        case "auth/network-request-failed": return "مشكلة في الاتصال بالإنترنت.";
-        case "auth/operation-not-allowed": return "الطريقة دي غير مفعّلة في Firebase (Authentication ← Sign-in method).";
-        case "auth/unauthorized-domain": return "الدومين غير مضاف في Firebase ← Authorized domains.";
-        case "auth/popup-blocked": return "المتصفح منع نافذة Google، اسمح بالنوافذ المنبثقة وجرّب تاني.";
-        default: return "حصل خطأ: " + ((err && err.code) || "غير معروف");
-      }
-    }
-
-    window.gateSwitch = function(mode) {
-      gateMode = mode; gateError("");
-      document.getElementById("gateTabLogin").classList.toggle("active", mode === "login");
-      document.getElementById("gateTabRegister").classList.toggle("active", mode === "register");
-      document.getElementById("gateNameGroup").style.display = mode === "register" ? "block" : "none";
-      document.getElementById("gateSubmitBtn").textContent = mode === "register" ? "إنشاء الحساب" : "دخول";
-      document.getElementById("gatePassword").autocomplete = mode === "register" ? "new-password" : "current-password";
-    };
-
-    window.gateSubmit = async function(e) {
-      e.preventDefault(); gateError("");
-      const phone = normPhone(document.getElementById("gatePhone").value);
-      const pwd = document.getElementById("gatePassword").value;
-      const name = document.getElementById("gateName").value.trim();
-      if (!phone) return gateError("رقم الموبايل غير صحيح (مثال: 01012345678).");
-      if (pwd.length < 6) return gateError("كلمة المرور لازم تكون 6 أحرف على الأقل.");
-      if (gateMode === "register" && !name) return gateError("اكتب اسمك من فضلك.");
-      const btn = document.getElementById("gateSubmitBtn"); btn.disabled = true;
-      try {
-        const email = phone + PHONE_DOMAIN;
-        if (gateMode === "register") {
-          const cred = await createUserWithEmailAndPassword(auth, email, pwd);
-          await updateProfile(cred.user, { displayName: name });
-        } else {
-          await signInWithEmailAndPassword(auth, email, pwd);
-        }
-        hideGate();
-        showToast("أهلاً بيك في OXIDE");
-      } catch (err) { console.error(err); gateError(authMsg(err)); }
-      finally { btn.disabled = false; }
-    };
-
-    window.gateGoogle = async function() {
-      gateError("");
-      try {
-        await signInWithPopup(auth, new GoogleAuthProvider());
-        hideGate();
-        showToast("أهلاً بيك في OXIDE");
-      } catch (err) {
-        if (err && err.code === "auth/popup-closed-by-user") return;
-        console.error(err); gateError(authMsg(err));
-      }
-    };
-
-    window.gateGuest = function() {
-      try { sessionStorage.setItem("oxide_guest", "1"); } catch (e) {}
-      hideGate();
-    };
-
-    window.customerBtnClick = async function() {
-      const u = auth.currentUser;
-      if (u && !u.isAnonymous && !isAdmin) {
-        const who = u.displayName || (u.email || "").replace(PHONE_DOMAIN, "");
-        if (confirm("مسجل باسم: " + who + "\nتسجيل الخروج؟")) {
-          try { sessionStorage.removeItem("oxide_guest"); } catch (e) {}
-          await signOut(auth);
-          await ensureAuth();
-          showGate();
-        }
-      } else {
-        try { sessionStorage.removeItem("oxide_guest"); } catch (e) {}
-        showGate();
-      }
-    };
-
-    // ========== العملاء المتصلون (حقيقي من Firestore) ==========
-    let presenceStarted = false, presenceSeen = [];
-    function renderOnline() {
-      const n = Math.max(1, presenceSeen.filter(t => t > Date.now() - 75000).length);
-      const el = document.getElementById("gateOnlineCount");
-      if (el) el.textContent = n;
-    }
-    function startPresenceListener() {
-      onSnapshot(collection(db, "presence"), (snap) => {
-        presenceSeen = snap.docs.map(d => d.data().lastSeen || 0);
-        renderOnline();
-      }, (err) => {
-        console.warn("presence listener:", err);
-        const row = document.getElementById("gateOnlineRow");
-        if (row) row.style.display = "none";
-      });
-      setInterval(renderOnline, 15000);
-    }
-    function startPresence() {
-      if (presenceStarted || !auth.currentUser) return;
-      presenceStarted = true;
-      const ref = doc(db, "presence", auth.currentUser.uid);
-      const beat = () => { if (document.visibilityState !== "hidden") setDoc(ref, { lastSeen: Date.now() }).catch(() => {}); };
-      beat();
-      setInterval(beat, 30000);
-      document.addEventListener("visibilitychange", beat);
-      window.addEventListener("pagehide", () => { deleteDoc(ref).catch(() => {}); });
-    }
-
-    // ========== Boot ==========
-    (function boot() {
-      window.__oxideBooted = true;
-      const lo = document.getElementById("loadingOverlay");
-      // شبكة أمان: الشاشة تختفي في 6 ثواني مهما حصل
-      setTimeout(() => { if (lo) lo.classList.add("hidden"); }, 6000);
-
-      try {
-        window.renderCategoryPills();
-        window.renderProducts();
-        updateCartUI();
-      } catch (err) { console.error("initial render:", err); }
-
-      // نشغّل الـ listeners فوراً بدون انتظار auth أو seed
-      try { startListeners(); }
-      catch (err) {
-        console.error(err);
-        if (lo) lo.textContent = "فشل الاتصال بـ Firebase. تحقق من إعدادات المشروع.";
-      }
-
-      try { startPresenceListener(); } catch (err) { console.warn(err); }
-
-      // auth في الخلفية (مش بيوقف تحميل الموقع)
-      ensureAuth().catch(e => console.warn("auth:", e));
-    })();
-  </script>
-</body>
-            </html>
+ 
