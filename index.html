@@ -247,6 +247,13 @@
           box.textContent+=msg+"\n";
         }catch(e){}
       }
+      window.__oxideDebug = show;
+      setTimeout(function(){
+        if (window.__oxideBooted) return;
+        fetch("./firebase-bundle.js?v=3",{cache:"no-store"}).then(function(r){
+          show("bundle: HTTP "+r.status+" | type="+r.headers.get("content-type"));
+        }).catch(function(e){ show("bundle fetch failed: "+e); });
+      },4000);
       window.addEventListener("error",function(e){show("ERROR: "+(e.message||e.target&&(e.target.src||e.target.href)||"load failed"));},true);
       window.addEventListener("unhandledrejection",function(e){show("PROMISE: "+(e.reason&&e.reason.message||e.reason));});
       setTimeout(function(){
@@ -641,7 +648,13 @@
 
   <!-- Firebase SDK -->
   <script type="module">
-    import {
+    let FB;
+    try { FB = await import("./firebase-bundle.js?v=3"); }
+    catch (err) {
+      if (window.__oxideDebug) window.__oxideDebug("IMPORT FAILED: " + ((err && err.message) || err));
+      throw err;
+    }
+    const {
       initializeApp,
       getFirestore, collection, doc, getDocs, getDoc, setDoc, addDoc,
       updateDoc, deleteDoc, onSnapshot, query, orderBy, where,
@@ -650,7 +663,7 @@
       createUserWithEmailAndPassword, updateProfile,
       GoogleAuthProvider, signInWithPopup,
       signOut, onAuthStateChanged
-    } from "./firebase-bundle.js";
+    } = FB;
 
     const firebaseConfig = {
       apiKey: "AIzaSyBbYYrci5tLOKnPkArUotBAfwb-N2f91Tw",
@@ -1707,14 +1720,4 @@
     function normPhone(raw) {
       let p = String(raw || "").replace(/[\s\-+()]/g, "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
       if (p.startsWith("0020")) p = "0" + p.slice(4);
-      else if (p.startsWith("20") && p.length === 12) p = "0" + p.slice(2);
-      return /^01[0125]\d{8}$/.test(p) ? p : null;
-    }
-    function authMsg(err) {
-      switch (err && err.code) {
-        case "auth/email-already-in-use": return "الرقم ده مسجل قبل كده، سجّل دخول بدل حساب جديد.";
-        case "auth/invalid-credential":
-        case "auth/user-not-found":
-        case "auth/wrong-password": return "الرقم أو كلمة المرور غير صحيحة.";
-        case "auth/weak-password": return "كلمة المرور ضعيفة (6 أحرف على الأقل).";
-        case "auth/too-many-req
+      else if (p.start
