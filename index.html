@@ -169,6 +169,28 @@
       .chat-admin-grid { grid-template-columns: 1fr; min-height: auto; }
       .chat-admin-grid > div:first-child { border-left: none !important; padding-left: 0 !important; border-bottom: 1px solid rgba(28,27,25,0.08); padding-bottom: 12px; }
     }
+
+    /* ===== Welcome / Login Gate ===== */
+    .welcome-gate { position: fixed; inset: 0; z-index: 1000; background: var(--bg-primary); overflow-y: auto; display: flex; align-items: flex-start; justify-content: center; padding: 28px 16px 40px; }
+    .welcome-gate.hidden { display: none; }
+    .gate-card { width: min(460px, 100%); margin: auto; }
+    .gate-brand { text-align: center; margin-bottom: 18px; }
+    .gate-brand .brand-en { font-family: 'Cormorant Garamond', serif; font-size: 2.3rem; font-weight: 700; letter-spacing: 6px; }
+    .gate-brand p { color: var(--ink-secondary); font-size: 0.9rem; margin-top: 2px; }
+    .gate-info { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .gate-info div { background: var(--bg-card); border-radius: var(--radius-md); padding: 12px; font-size: 0.8rem; font-weight: 600; box-shadow: var(--shadow-sm); text-align: center; line-height: 1.5; }
+    .gate-info b { display: block; font-size: 1.15rem; margin-bottom: 2px; }
+    .gate-online { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--success-bg); color: var(--success); border-radius: 999px; padding: 8px 14px; font-size: 0.85rem; font-weight: 700; margin-bottom: 16px; }
+    .gate-online i { width: 9px; height: 9px; border-radius: 50%; background: var(--success); display: inline-block; animation: gatePulse 1.6s infinite; }
+    @keyframes gatePulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+    .gate-box { background: var(--bg-card); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-md); }
+    .gate-tabs { display: flex; background: var(--bg-secondary); border-radius: 999px; padding: 4px; margin-bottom: 16px; }
+    .gate-tabs button { flex: 1; padding: 9px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; color: var(--ink-secondary); transition: var(--transition); }
+    .gate-tabs button.active { background: var(--ink-primary); color: var(--bg-primary); }
+    .gate-divider { text-align: center; color: var(--ink-muted); font-size: 0.8rem; margin: 14px 0; position: relative; }
+    .gate-google { width: 100%; background: #fff; border: 1.5px solid var(--bg-secondary); border-radius: 999px; padding: 11px; font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .gate-guest { display: block; width: 100%; text-align: center; margin-top: 14px; color: var(--ink-secondary); font-weight: 600; font-size: 0.88rem; text-decoration: underline; }
+    .gate-err { color: var(--danger); background: var(--danger-bg); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 0.82rem; margin-top: 12px; text-align: center; display: none; }
   </style>
 </head>
 <body>
@@ -200,6 +222,47 @@
   </script>
 
   <!-- STOREFRONT -->
+
+  <!-- ===== صفحة الترحيب وتسجيل دخول العملاء ===== -->
+  <div class="welcome-gate" id="welcomeGate">
+    <div class="gate-card">
+      <div class="gate-brand">
+        <span class="brand-en">OXIDE</span>
+        <p>أوكسيد • تصميم عصري يجمع بين البساطة والفخامة</p>
+      </div>
+
+      <div class="gate-info">
+        <div><b>🚚</b>شحن لجميع محافظات مصر</div>
+        <div><b>💵</b>الدفع عند الاستلام مع المعاينة</div>
+        <div><b>📦</b>تتبّع طلبك بكود الطلب</div>
+        <div><b>💬</b>دعم مباشر عبر الشات</div>
+      </div>
+
+      <div class="gate-online" id="gateOnlineRow"><i></i><span>العملاء المتصلون الآن: <b id="gateOnlineCount">1</b></span></div>
+
+      <div class="gate-box">
+        <div class="gate-tabs">
+          <button type="button" id="gateTabLogin" class="active" onclick="gateSwitch('login')">تسجيل الدخول</button>
+          <button type="button" id="gateTabRegister" onclick="gateSwitch('register')">حساب جديد</button>
+        </div>
+        <form onsubmit="gateSubmit(event)">
+          <div class="form-group" id="gateNameGroup" style="display:none;"><label>الاسم</label><input type="text" id="gateName" class="input-field" placeholder="اسمك" autocomplete="name" /></div>
+          <div class="form-group"><label>رقم الموبايل</label><input type="tel" id="gatePhone" class="input-field" placeholder="01012345678" inputmode="numeric" autocomplete="tel" required /></div>
+          <div class="form-group"><label>كلمة المرور</label><input type="password" id="gatePassword" class="input-field" placeholder="6 أحرف أو أكثر" autocomplete="current-password" required /></div>
+          <button type="submit" class="btn-primary" id="gateSubmitBtn" style="width:100%;">دخول</button>
+        </form>
+        <div class="gate-divider">أو</div>
+        <button type="button" class="gate-google" onclick="gateGoogle()">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C1 16.4 0 20.1 0 24s1 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 12-2.1 16-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+          المتابعة بحساب Google
+        </button>
+        <p class="gate-err" id="gateErr"></p>
+        <button type="button" class="gate-guest" onclick="gateGuest()">تصفّح كزائر بدون حساب</button>
+      </div>
+    </div>
+  </div>
+  <script>try{if(sessionStorage.getItem("oxide_guest"))document.getElementById("welcomeGate").classList.add("hidden");}catch(e){}</script>
+
   <div id="storefrontView">
     <div class="promo-bar" id="promoBannerText">شحن سريع لجميع محافظات مصر • الدفع عند الاستلام مع إمكانية المعاينة</div>
 
@@ -216,6 +279,9 @@
         <button class="icon-btn" onclick="openCartDrawer()" aria-label="سلة التسوق">
           <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
           <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+        <button class="icon-btn" id="customerBtn" onclick="customerBtnClick()" title="حسابي" aria-label="حسابي">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </button>
         <button class="icon-btn" onclick="openAdminLogin()" title="لوحة الإدارة">
           <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
@@ -512,6 +578,8 @@
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
     import {
       getAuth, signInAnonymously, signInWithEmailAndPassword,
+      createUserWithEmailAndPassword, updateProfile,
+      GoogleAuthProvider, signInWithPopup,
       signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
@@ -601,6 +669,8 @@
     // ========== Auth ==========
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
+      if (user) startPresence();
+      if (user && !user.isAnonymous) hideGate();
       if (user && !user.isAnonymous) {
         if (user.email === ADMIN_EMAIL) {
           isAdmin = true;
@@ -1429,6 +1499,132 @@
       } catch (err) { console.error(err); showToast("فشل إرسال الرد"); }
     };
 
+    // ========== Welcome Gate (تسجيل دخول العملاء) ==========
+    const PHONE_DOMAIN = "@oxide-customers.com";
+    let gateMode = "login";
+
+    function hideGate() { document.getElementById("welcomeGate")?.classList.add("hidden"); }
+    function showGate() { document.getElementById("welcomeGate")?.classList.remove("hidden"); }
+    function gateError(msg) {
+      const el = document.getElementById("gateErr");
+      el.textContent = msg; el.style.display = msg ? "block" : "none";
+    }
+    function normPhone(raw) {
+      let p = String(raw || "").replace(/[\s\-+()]/g, "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+      if (p.startsWith("0020")) p = "0" + p.slice(4);
+      else if (p.startsWith("20") && p.length === 12) p = "0" + p.slice(2);
+      return /^01[0125]\d{8}$/.test(p) ? p : null;
+    }
+    function authMsg(err) {
+      switch (err && err.code) {
+        case "auth/email-already-in-use": return "الرقم ده مسجل قبل كده، سجّل دخول بدل حساب جديد.";
+        case "auth/invalid-credential":
+        case "auth/user-not-found":
+        case "auth/wrong-password": return "الرقم أو كلمة المرور غير صحيحة.";
+        case "auth/weak-password": return "كلمة المرور ضعيفة (6 أحرف على الأقل).";
+        case "auth/too-many-requests": return "محاولات كتير، استنى شوية وجرّب تاني.";
+        case "auth/network-request-failed": return "مشكلة في الاتصال بالإنترنت.";
+        case "auth/operation-not-allowed": return "الطريقة دي غير مفعّلة في Firebase (Authentication ← Sign-in method).";
+        case "auth/unauthorized-domain": return "الدومين غير مضاف في Firebase ← Authorized domains.";
+        case "auth/popup-blocked": return "المتصفح منع نافذة Google، اسمح بالنوافذ المنبثقة وجرّب تاني.";
+        default: return "حصل خطأ: " + ((err && err.code) || "غير معروف");
+      }
+    }
+
+    window.gateSwitch = function(mode) {
+      gateMode = mode; gateError("");
+      document.getElementById("gateTabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("gateTabRegister").classList.toggle("active", mode === "register");
+      document.getElementById("gateNameGroup").style.display = mode === "register" ? "block" : "none";
+      document.getElementById("gateSubmitBtn").textContent = mode === "register" ? "إنشاء الحساب" : "دخول";
+      document.getElementById("gatePassword").autocomplete = mode === "register" ? "new-password" : "current-password";
+    };
+
+    window.gateSubmit = async function(e) {
+      e.preventDefault(); gateError("");
+      const phone = normPhone(document.getElementById("gatePhone").value);
+      const pwd = document.getElementById("gatePassword").value;
+      const name = document.getElementById("gateName").value.trim();
+      if (!phone) return gateError("رقم الموبايل غير صحيح (مثال: 01012345678).");
+      if (pwd.length < 6) return gateError("كلمة المرور لازم تكون 6 أحرف على الأقل.");
+      if (gateMode === "register" && !name) return gateError("اكتب اسمك من فضلك.");
+      const btn = document.getElementById("gateSubmitBtn"); btn.disabled = true;
+      try {
+        const email = phone + PHONE_DOMAIN;
+        if (gateMode === "register") {
+          const cred = await createUserWithEmailAndPassword(auth, email, pwd);
+          await updateProfile(cred.user, { displayName: name });
+        } else {
+          await signInWithEmailAndPassword(auth, email, pwd);
+        }
+        hideGate();
+        showToast("أهلاً بيك في OXIDE");
+      } catch (err) { console.error(err); gateError(authMsg(err)); }
+      finally { btn.disabled = false; }
+    };
+
+    window.gateGoogle = async function() {
+      gateError("");
+      try {
+        await signInWithPopup(auth, new GoogleAuthProvider());
+        hideGate();
+        showToast("أهلاً بيك في OXIDE");
+      } catch (err) {
+        if (err && err.code === "auth/popup-closed-by-user") return;
+        console.error(err); gateError(authMsg(err));
+      }
+    };
+
+    window.gateGuest = function() {
+      try { sessionStorage.setItem("oxide_guest", "1"); } catch (e) {}
+      hideGate();
+    };
+
+    window.customerBtnClick = async function() {
+      const u = auth.currentUser;
+      if (u && !u.isAnonymous && !isAdmin) {
+        const who = u.displayName || (u.email || "").replace(PHONE_DOMAIN, "");
+        if (confirm("مسجل باسم: " + who + "\nتسجيل الخروج؟")) {
+          try { sessionStorage.removeItem("oxide_guest"); } catch (e) {}
+          await signOut(auth);
+          await ensureAuth();
+          showGate();
+        }
+      } else {
+        try { sessionStorage.removeItem("oxide_guest"); } catch (e) {}
+        showGate();
+      }
+    };
+
+    // ========== العملاء المتصلون (حقيقي من Firestore) ==========
+    let presenceStarted = false, presenceSeen = [];
+    function renderOnline() {
+      const n = Math.max(1, presenceSeen.filter(t => t > Date.now() - 75000).length);
+      const el = document.getElementById("gateOnlineCount");
+      if (el) el.textContent = n;
+    }
+    function startPresenceListener() {
+      onSnapshot(collection(db, "presence"), (snap) => {
+        presenceSeen = snap.docs.map(d => d.data().lastSeen || 0);
+        renderOnline();
+      }, (err) => {
+        console.warn("presence listener:", err);
+        const row = document.getElementById("gateOnlineRow");
+        if (row) row.style.display = "none";
+      });
+      setInterval(renderOnline, 15000);
+    }
+    function startPresence() {
+      if (presenceStarted || !auth.currentUser) return;
+      presenceStarted = true;
+      const ref = doc(db, "presence", auth.currentUser.uid);
+      const beat = () => { if (document.visibilityState !== "hidden") setDoc(ref, { lastSeen: Date.now() }).catch(() => {}); };
+      beat();
+      setInterval(beat, 30000);
+      document.addEventListener("visibilitychange", beat);
+      window.addEventListener("pagehide", () => { deleteDoc(ref).catch(() => {}); });
+    }
+
     // ========== Boot ==========
     (function boot() {
       window.__oxideBooted = true;
@@ -1449,9 +1645,11 @@
         if (lo) lo.textContent = "فشل الاتصال بـ Firebase. تحقق من إعدادات المشروع.";
       }
 
+      try { startPresenceListener(); } catch (err) { console.warn(err); }
+
       // auth في الخلفية (مش بيوقف تحميل الموقع)
       ensureAuth().catch(e => console.warn("auth:", e));
     })();
   </script>
 </body>
-</html>
+            </html>
