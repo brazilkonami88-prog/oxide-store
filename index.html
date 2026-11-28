@@ -252,7 +252,7 @@
       setTimeout(function(){
         var lo=document.getElementById("loadingOverlay");
         if(lo) lo.classList.add("hidden");
-        if(!window.__oxideBooted) show("SDK لم يتحمل: غالباً gstatic.com/Firebase محجوب على الشبكة دي");
+        if(!window.__oxideBooted) show("الملف firebase-bundle.js لم يتحمل: تأكد إنك رفعته على GitHub جنب index.html");
       },7000);
     })();
   </script>
@@ -641,18 +641,16 @@
 
   <!-- Firebase SDK -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
+      initializeApp,
       getFirestore, collection, doc, getDocs, getDoc, setDoc, addDoc,
       updateDoc, deleteDoc, onSnapshot, query, orderBy, where,
-      serverTimestamp, arrayUnion
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-    import {
+      serverTimestamp, arrayUnion,
       getAuth, signInAnonymously, signInWithEmailAndPassword,
       createUserWithEmailAndPassword, updateProfile,
       GoogleAuthProvider, signInWithPopup,
       signOut, onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    } from "./firebase-bundle.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBbYYrci5tLOKnPkArUotBAfwb-N2f91Tw",
@@ -1717,4 +1715,6 @@
         case "auth/email-already-in-use": return "الرقم ده مسجل قبل كده، سجّل دخول بدل حساب جديد.";
         case "auth/invalid-credential":
         case "auth/user-not-found":
- 
+        case "auth/wrong-password": return "الرقم أو كلمة المرور غير صحيحة.";
+        case "auth/weak-password": return "كلمة المرور ضعيفة (6 أحرف على الأقل).";
+        case "auth/too-many-req
